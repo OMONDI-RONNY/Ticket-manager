@@ -1,0 +1,6 @@
+@Ticked_managment_HostAddress = http://localhost:5211
+
+GET {{Ticked_managment_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
