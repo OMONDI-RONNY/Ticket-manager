@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\ronny\\Desktop\\TicketManagement\\Ticket Management\\Ticked managment\\Ticked managment.csproj": {}
+    "C:\\Users\\RonnyOchiengOmondi\\OneDrive - Syncfusion\\Desktop\\Ticket Management Service\\Ticket-manager\\Ticked managment.csproj": {}
   },
   "projects": {
-    "C:\\Users\\ronny\\Desktop\\TicketManagement\\Ticket Management\\Ticked managment\\Ticked managment.csproj": {
+    "C:\\Users\\RonnyOchiengOmondi\\OneDrive - Syncfusion\\Desktop\\Ticket Management Service\\Ticket-manager\\Ticked managment.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\ronny\\Desktop\\TicketManagement\\Ticket Management\\Ticked managment\\Ticked managment.csproj",
+        "projectUniqueName": "C:\\Users\\RonnyOchiengOmondi\\OneDrive - Syncfusion\\Desktop\\Ticket Management Service\\Ticket-manager\\Ticked managment.csproj",
         "projectName": "Ticked managment",
-        "projectPath": "C:\\Users\\ronny\\Desktop\\TicketManagement\\Ticket Management\\Ticked managment\\Ticked managment.csproj",
-        "packagesPath": "C:\\Users\\ronny\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\ronny\\Desktop\\TicketManagement\\Ticket Management\\Ticked managment\\obj\\",
+        "projectPath": "C:\\Users\\RonnyOchiengOmondi\\OneDrive - Syncfusion\\Desktop\\Ticket Management Service\\Ticket-manager\\Ticked managment.csproj",
+        "packagesPath": "C:\\Users\\RonnyOchiengOmondi\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\RonnyOchiengOmondi\\OneDrive - Syncfusion\\Desktop\\Ticket Management Service\\Ticket-manager\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\ronny\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\RonnyOchiengOmondi\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -82,7 +82,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.301/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.302/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

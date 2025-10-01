@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ticked managment")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+688f3999717a1e4dd2deb1d6f9c9bdcd1d628f1e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c5ac86aca70737a7a34feaf8eb5769b7767601dd")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ticked managment")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ticked managment")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

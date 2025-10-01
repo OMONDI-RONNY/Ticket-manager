@@ -1,5 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Ticked_managment.Data;
+using Ticket_managment.Data;
+using Ticket_managment.DbImplementation;
+using Ticket_managment.Interfaces;
+using Newtonsoft.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +13,7 @@ builder.Services.AddDbContext<AppDbContext>(option => option.UseSqlite(builder.C
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+builder.Services.AddScoped<ITicket, TicketService>();
 
 var app = builder.Build();
 
@@ -23,7 +27,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.MapControllers();
-
+app.UseStaticFiles();
 
 app.Run();
 

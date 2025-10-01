@@ -1,42 +1,47 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Ticked_managment.Data;
-using Ticked_managment.Models;
+using Ticket_managment.Data;
+using Ticket_managment.DTOs;
+using Ticket_managment.Models;
+using Ticket_managment.Interfaces;
+using Microsoft.AspNetCore.JsonPatch;
 
-namespace Ticked_managment.Controller
+namespace Ticket_managment.Controller
 {
     [Route("api/[controller]")]
     [ApiController]
     public class TicketsController : ControllerBase
     {
+        private readonly ITicket _service;
         private readonly AppDbContext _context;
-        public TicketsController(AppDbContext context)
+        public TicketsController(AppDbContext context, ITicket service)
         {
+            _service = service;
             _context = context;
         }
 
         [HttpPost]
-        public async Task<ActionResult<Ticket>> Create([FromForm]Ticket ticket)
+        public async Task<ActionResult<Ticket>> Create(CreateTicketDTO ticket)
         {
-            if (ticket == null)
+            if (ticket == null || !ModelState.IsValid)
             {
                 return BadRequest();
             }
-            await _context.Ticket.AddAsync(ticket);
-            await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetById), new { Id = ticket.TicketId }, ticket);
+            var createdTicket = await _service.CreateAsync(ticket);
+
+            return CreatedAtAction(nameof(GetById), new { Id = createdTicket.TicketId }, ticket);
         }
 
         [HttpGet("{Id}")]
         public async Task<ActionResult<Ticket>> GetById(int Id)
         {
-            if (Id <= 0)
+            if (Id <= 0 || !ModelState.IsValid)
             {
                 return BadRequest();
             }
-            var getTicket = await _context.Ticket.FirstOrDefaultAsync(id => id.TicketId == Id);
+            var getTicket = await _service.GetByIdAsync(Id);
             if (getTicket == null)
             {
                 return NotFound();
@@ -44,28 +49,10 @@ namespace Ticked_managment.Controller
             return Ok(getTicket);
         }
 
-        [HttpDelete("{Id}")]
-        public async Task<IActionResult> Delete(int Id)
-        {
-            if (Id <= 0)
-            {
-                return BadRequest();
-            }
-            var getTicket = await _context.Ticket.FirstOrDefaultAsync(ticket => ticket.TicketId == Id);
-            if (getTicket == null)
-            {
-                return NotFound();
-            }
-
-            _context.Ticket.Remove(getTicket);
-            await _context.SaveChangesAsync();
-            return NoContent();
-        }
-
         [HttpGet]
         public async Task<ActionResult<List<Ticket>>> GetAll()
         {
-            var ticketList = await _context.Ticket.ToListAsync();
+            var ticketList = await _service.GetAllAsync();
             if (!ticketList.Any())
             {
                 return NoContent();
@@ -73,30 +60,32 @@ namespace Ticked_managment.Controller
             return ticketList;
         }
 
-        [HttpPut]
-        public async Task<ActionResult> Update(int Id, Ticket ticket)
+        [HttpDelete("{Id}")]
+        public async Task<IActionResult> Delete(int Id)
         {
-            if (Id != ticket.TicketId)
+            if (Id <= 0 || !ModelState.IsValid)
             {
                 return BadRequest();
             }
-            //var getTicket = await _context.Ticket.FirstOrDefaultAsync(Id => Id.TicketId == Id);
+            await _service.DeleteAsync(Id);
+            return NoContent();
+        }
+
+        [HttpPatch]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        public async Task<ActionResult> Update(int Id, JsonPatchDocument<Ticket> patchTicket)
+        {
+            if (patchTicket == null)
+            {
+                return BadRequest();
+            }
             var getTicket = await _context.Ticket.FirstOrDefaultAsync(ticket => ticket.TicketId == Id);
             if (getTicket == null)
             {
                 return NotFound();
             }
-
-            getTicket.Title = ticket.Title??getTicket.Title;
-            getTicket.Description = ticket.Description??getTicket.Description;
-            if (ticket.TicketStatus != getTicket.TicketStatus)
-            {
-                getTicket.TicketStatus = ticket.TicketStatus;
-            }
-
-            await _context.SaveChangesAsync();
-            return NoContent();
-
+            patchTicket.ApplyTo(getTicket);
+            return Ok(getTicket);
         }
     }
 }

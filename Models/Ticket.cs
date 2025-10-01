@@ -1,6 +1,8 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Ticked_managment.Models;
+namespace Ticket_managment.Models;
 
 public enum TicketStatus
 {
@@ -10,8 +12,16 @@ public enum TicketStatus
 }
 public class Ticket
 {
+    [Key]
     public int TicketId { get; set; }
-    public string Title { get; set; }
-    public string Description { get; set; }
+    [Required, MaxLength(50, ErrorMessage = "Maximum length is 50")]
+    public string Title { get; set; } = "";
+    [Required]
+    public string Description { get; set; } = "";
+    public string? Assignee { get; set; }
     public TicketStatus TicketStatus { get; set; }
+    [DataType(DataType.Date)]
+    public DateTime ResolutionDate { get; set; }
+    [Required]
+    public string? AttachFile { get; set; }
 }
