@@ -155,3 +155,4 @@ C:\Users\ronny\Desktop\TicketManagement\Ticket Management\Ticked managment\obj\D
 C:\Users\ronny\Desktop\TicketManagement\Ticket Management\Ticked managment\obj\Debug\net9.0\Ticked managment.pdb
 C:\Users\ronny\Desktop\TicketManagement\Ticket Management\Ticked managment\obj\Debug\net9.0\Ticked managment.genruntimeconfig.cache
 C:\Users\ronny\Desktop\TicketManagement\Ticket Management\Ticked managment\obj\Debug\net9.0\ref\Ticked managment.dll
+C:\Users\ronny\Desktop\TicketManagement\Ticket Management\Ticked managment\obj\Debug\net9.0\Ticked managment.sourcelink.json

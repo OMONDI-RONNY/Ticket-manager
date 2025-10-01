@@ -17,7 +17,7 @@ namespace Ticked_managment.Controller
         }
 
         [HttpPost]
-        public async Task<ActionResult<Ticket>> Create(Ticket ticket)
+        public async Task<ActionResult<Ticket>> Create([FromForm]Ticket ticket)
         {
             if (ticket == null)
             {
@@ -87,9 +87,12 @@ namespace Ticked_managment.Controller
                 return NotFound();
             }
 
-            getTicket.Title = ticket.Title;
-            getTicket.Description = ticket.Description;
-            getTicket.TicketStatus = ticket.TicketStatus;
+            getTicket.Title = ticket.Title??getTicket.Title;
+            getTicket.Description = ticket.Description??getTicket.Description;
+            if (ticket.TicketStatus != getTicket.TicketStatus)
+            {
+                getTicket.TicketStatus = ticket.TicketStatus;
+            }
 
             await _context.SaveChangesAsync();
             return NoContent();
